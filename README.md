@@ -57,41 +57,41 @@ Try out the sample app.
 ### Build and Run Android Application
 - macOS/Linux
   ```shell
-  ./gradlew :sample:composeApp:assembleDebug
+  ./gradlew :sample:androidApp:assembleDebug
   ```
 - Windows
   ```shell
-  .\gradlew.bat :sample:composeApp:assembleDebug
+  .\gradlew.bat :sample:androidApp:assembleDebug
   ```
 
 ### Build and Run Desktop (JVM) Application
 - macOS/Linux
   ```shell
-  ./gradlew :sample:composeApp:run
+  ./gradlew :sample:desktopApp:run
   ```
 - Windows
   ```shell
-  .\gradlew.bat :sample:composeApp:run
+  .\gradlew.bat :sample:desktopApp:run
   ```
 
 ### Build and Run Web Application
 - Wasm target (faster, modern browsers):
   - macOS/Linux
     ```shell
-    ./gradlew :sample:composeApp:wasmJsBrowserDevelopmentRun
+    ./gradlew :sample:webApp:wasmJsBrowserDevelopmentRun
     ```
   - Windows
     ```shell
-    .\gradlew.bat :sample:composeApp:wasmJsBrowserDevelopmentRun
+    .\gradlew.bat :sample:webApp:wasmJsBrowserDevelopmentRun
     ```
 - JS target (slower, supports older browsers):
   - macOS/Linux
     ```shell
-    ./gradlew :sample:composeApp:jsBrowserDevelopmentRun
+    ./gradlew :sample:webApp:jsBrowserDevelopmentRun
     ```
   - Windows
     ```shell
-    .\gradlew.bat :sample:composeApp:jsBrowserDevelopmentRun
+    .\gradlew.bat :sample:webApp:jsBrowserDevelopmentRun
     ```
 
 ### Build and Run iOS Application

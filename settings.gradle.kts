@@ -1,5 +1,4 @@
 rootProject.name = "LineChartComposeMultiplatform"
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
     repositories {
@@ -32,5 +31,8 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-include(":sample:composeApp")
+include(":sample:androidApp")
+include(":sample:desktopApp")
+include(":sample:shared")
+include(":sample:webApp")
 include(":line-chart-cmp")

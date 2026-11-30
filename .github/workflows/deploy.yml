@@ -33,15 +33,16 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      - name: Actualize Yarn Lock
+        run: ./gradlew kotlinWasmUpgradeYarnLock
+
       - name: Build with Gradle (Wasm)
-        # ./gradlew :sample:composeApp:jsBrowserDistribution
-        run: ./gradlew :sample:composeApp:wasmJsBrowserDistribution
+        run: ./gradlew :sample:webApp:wasmJsBrowserDistribution
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # sample/composeApp/build/dist/js/productionExecutable
-          path: sample/composeApp/build/dist/wasmJs/productionExecutable
+          path: sample/webApp/build/dist/wasmJs/productionExecutable
 
   deploy:
     environment:

@@ -89,13 +89,13 @@ fun MultiLineChartScreen() {
         Text(
             "Multi-Line Chart",
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         Text(
             "Comparing multiple data series.",
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
@@ -144,7 +144,7 @@ fun MultiLineChartScreen() {
                             )
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(line.label, color = Color.White, style = MaterialTheme.typography.bodySmall)
+                    Text(line.label, color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

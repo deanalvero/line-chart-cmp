@@ -8,4 +8,18 @@ sealed class Screen(val route: String, val title: String) {
     data object InteractiveChart : Screen("interactive", "Interactive Markers")
     data object FinancialChart : Screen("financial", "Financial Chart")
     data object StockListChart : Screen("stock_list", "Stock List Chart")
+
+    companion object {
+        val entries: List<Screen> = listOf(
+            BasicChart,
+            MultiLine,
+            StyledChart,
+            InteractiveChart,
+            FinancialChart,
+            StockListChart
+        )
+
+    fun fromRoute(route: String?): Screen =
+        entries.firstOrNull { it.route == route } ?: BasicChart
+    }
 }

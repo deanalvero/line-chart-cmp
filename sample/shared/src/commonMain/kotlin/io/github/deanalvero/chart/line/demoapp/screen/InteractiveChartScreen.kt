@@ -58,13 +58,13 @@ fun InteractiveChartScreen() {
         Text(
             "Interactive Chart",
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         Text(
             "Drag on the chart to see data markers.",
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
@@ -94,7 +94,7 @@ fun InteractiveChartScreen() {
                     content = { markerData ->
                         Card(
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFF2C2C2C)
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
                             ),
                             elevation = CardDefaults.cardElevation(8.dp)
                         ) {
@@ -104,12 +104,12 @@ fun InteractiveChartScreen() {
                                 Text(
                                     markerData.line.label,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.Gray
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
                                     "Hour: ${markerData.point.x.toInt()}",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
                                     "Temp: ${markerData.point.y.toInt()}°C",
@@ -146,7 +146,7 @@ fun InteractiveChartScreen() {
                 Text(
                     "Selection Status",
                     style = MaterialTheme.typography.titleSmall,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -161,7 +161,7 @@ fun InteractiveChartScreen() {
                     Text(
                         "Drag on chart to select data points",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

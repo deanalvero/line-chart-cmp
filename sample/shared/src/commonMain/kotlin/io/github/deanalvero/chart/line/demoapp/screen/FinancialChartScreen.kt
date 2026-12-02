@@ -87,13 +87,13 @@ fun FinancialChartScreen() {
         Text(
             "Financial Chart",
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         Text(
             "Stock price chart with custom formatting.",
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
@@ -110,14 +110,14 @@ fun FinancialChartScreen() {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text("AAPL", style = MaterialTheme.typography.titleLarge, color = Color.White)
-                    Text("Apple Inc.", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                    Text("AAPL", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Apple Inc.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
                         text = "${stockData.last().y}",
                         style = MaterialTheme.typography.titleLarge,
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = "${if (change >= 0) "+" else ""}${round(change * 100) / 100} (${if (change >= 0) "+" else ""}$changePercent %)",
@@ -155,7 +155,7 @@ fun FinancialChartScreen() {
                     content = { markerData ->
                         Card(
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFF2C2C2C)
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
                             ),
                             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
                         ) {
@@ -163,23 +163,23 @@ fun FinancialChartScreen() {
                                 Text(
                                     text = "Day ${markerData.point.x.toInt()}",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.Gray
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
                                     text = "${markerData.point.y}",
                                     style = MaterialTheme.typography.titleLarge,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
                         }
                     },
                     verticalLineStyle = CrosshairStyle(
-                        color = Color.White.copy(alpha = 0.3f),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                         strokeWidth = 1.dp
                     ),
                     horizontalLineStyle = CrosshairStyle(
-                        color = Color.White.copy(alpha = 0.3f),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                         strokeWidth = 1.dp
                     )
                 )
@@ -201,26 +201,26 @@ fun FinancialChartScreen() {
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("High", color = Color.Gray, style = MaterialTheme.typography.labelSmall)
+                    Text("High", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
                     Text(
                         "${stockData.maxOf { it.y }}",
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Low", color = Color.Gray, style = MaterialTheme.typography.labelSmall)
+                    Text("Low", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
                     Text(
                         "${stockData.minOf { it.y }}",
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Range", color = Color.Gray, style = MaterialTheme.typography.labelSmall)
+                    Text("Range", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
                     Text(
                         "${stockData.maxOf { it.y } - stockData.minOf { it.y }}",
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

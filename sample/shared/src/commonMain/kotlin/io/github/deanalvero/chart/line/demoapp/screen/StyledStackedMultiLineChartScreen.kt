@@ -109,13 +109,13 @@ fun StyledMultiLineChartScreen() {
         Text(
             "Styled Stacked Multi-Line Chart",
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         Text(
             "Different line styles, interpolations and dash effects.",
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
@@ -168,7 +168,7 @@ fun StyledMultiLineChartScreen() {
 private fun CustomLegend(allLines: List<LineData>, selectionInfo: MutableState<SelectionInfo?>) {
     Text(
         "Legend:",
-        color = Color.White,
+        color = MaterialTheme.colorScheme.onBackground,
         fontWeight = FontWeight.Bold
     )
     Spacer(modifier = Modifier.height(8.dp))
@@ -200,11 +200,11 @@ private fun LegendRow(name: String, color: Color, value: Float) {
     ) {
         Row {
             Text("■ ", color = color)
-            Text(name, color = Color.Gray)
+            Text(name, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(
             text = value.toString(),
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.SemiBold
         )
     }

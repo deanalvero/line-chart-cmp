@@ -8,6 +8,8 @@ sealed class Screen(val route: String, val title: String) {
     data object InteractiveChart : Screen("interactive", "Interactive Markers")
     data object FinancialChart : Screen("financial", "Financial Chart")
     data object StockListChart : Screen("stock_list", "Stock List Chart")
+    data object ElectricityPricing : Screen("electricity_pricing", "Electricity Pricing")
+    data object RealTimeMonitoring : Screen("real_time_monitoring", "Real-Time Monitoring")
 
     companion object {
         val entries: List<Screen> = listOf(
@@ -16,7 +18,9 @@ sealed class Screen(val route: String, val title: String) {
             StyledChart,
             InteractiveChart,
             FinancialChart,
-            StockListChart
+            StockListChart,
+            ElectricityPricing,
+            RealTimeMonitoring
         )
 
     fun fromRoute(route: String?): Screen =

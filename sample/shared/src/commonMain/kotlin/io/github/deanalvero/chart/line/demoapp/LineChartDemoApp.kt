@@ -28,10 +28,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.deanalvero.chart.line.demoapp.screen.BasicChartScreen
+import io.github.deanalvero.chart.line.demoapp.screen.ElectricityPricingChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.FinancialChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.HomeScreen
 import io.github.deanalvero.chart.line.demoapp.screen.InteractiveChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.MultiLineChartScreen
+import io.github.deanalvero.chart.line.demoapp.screen.RealTimeMonitoringChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.Screen
 import io.github.deanalvero.chart.line.demoapp.screen.StockListChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.StyledMultiLineChartScreen
@@ -136,6 +138,8 @@ fun LineChartDemoApp(
                                 Screen.StyledChart -> StyledMultiLineChartScreen()
                                 Screen.InteractiveChart -> InteractiveChartScreen()
                                 Screen.FinancialChart -> FinancialChartScreen()
+                                Screen.ElectricityPricing -> ElectricityPricingChartScreen()
+                                Screen.RealTimeMonitoring -> RealTimeMonitoringChartScreen()
                                 else -> Unit
                             }
                         }

@@ -30,7 +30,9 @@ fun HomeScreen(
         Screen.StyledChart to "Custom colors, points, and line styles",
         Screen.InteractiveChart to "Interactive markers with detailed info",
         Screen.FinancialChart to "Stock chart with custom formatting",
-        Screen.StockListChart to "Stock list with each having a chart"
+        Screen.StockListChart to "Stock list with each having a chart",
+        Screen.ElectricityPricing to "24-hour electricity rates using step interpolation",
+        Screen.RealTimeMonitoring to "Live CPU and memory metrics with a rolling time window"
     )
 
     LazyColumn(

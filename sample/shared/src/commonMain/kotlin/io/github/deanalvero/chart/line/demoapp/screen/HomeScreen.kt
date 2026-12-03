@@ -32,7 +32,10 @@ fun HomeScreen(
         Screen.FinancialChart to "Stock chart with custom formatting",
         Screen.StockListChart to "Stock list with each having a chart",
         Screen.ElectricityPricing to "24-hour electricity rates using step interpolation",
-        Screen.RealTimeMonitoring to "Live CPU and memory metrics with a rolling time window"
+        Screen.RealTimeMonitoring to "Live CPU and memory metrics with a rolling time window",
+        Screen.ActualVsForecast to "Compare historical sales with a dashed forecast series",
+        Screen.ThresholdTarget to "Compare API latency with a horizontal SLA threshold",
+        Screen.InteractiveMultiSeries to "Inspect synchronized latency across multiple services"
     )
 
     LazyColumn(

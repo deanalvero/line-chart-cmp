@@ -27,16 +27,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.github.deanalvero.chart.line.demoapp.screen.ActualVsForecastChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.BasicChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.ElectricityPricingChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.FinancialChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.HomeScreen
 import io.github.deanalvero.chart.line.demoapp.screen.InteractiveChartScreen
+import io.github.deanalvero.chart.line.demoapp.screen.InteractiveMultiSeriesChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.MultiLineChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.RealTimeMonitoringChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.Screen
 import io.github.deanalvero.chart.line.demoapp.screen.StockListChartScreen
 import io.github.deanalvero.chart.line.demoapp.screen.StyledMultiLineChartScreen
+import io.github.deanalvero.chart.line.demoapp.screen.ThresholdTargetChartScreen
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -140,6 +143,9 @@ fun LineChartDemoApp(
                                 Screen.FinancialChart -> FinancialChartScreen()
                                 Screen.ElectricityPricing -> ElectricityPricingChartScreen()
                                 Screen.RealTimeMonitoring -> RealTimeMonitoringChartScreen()
+                                Screen.ActualVsForecast -> ActualVsForecastChartScreen()
+                                Screen.ThresholdTarget -> ThresholdTargetChartScreen()
+                                Screen.InteractiveMultiSeries -> InteractiveMultiSeriesChartScreen()
                                 else -> Unit
                             }
                         }

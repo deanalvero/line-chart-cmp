@@ -127,7 +127,7 @@ fun ElectricityPricingChartScreen() {
         }
 
         Text(
-            text = "Sample data only; values are not connected to a utility provider or live market feed.",
+            text = "Values are not connected to a utility provider or live market feed.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 12.dp)

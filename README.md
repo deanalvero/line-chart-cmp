@@ -17,6 +17,12 @@ commonMain.dependencies {
 ## Usage
 ### Basic
 ```
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import io.github.deanalvero.chart.line.LineChart
 import io.github.deanalvero.chart.line.data.LineData
 import io.github.deanalvero.chart.line.marker.Marker
@@ -36,7 +42,6 @@ fun SimpleLineChart() {
         modifier = Modifier
             .fillMaxWidth()
             .height(300.dp),
-
         data = listOf(
             LineData(points = dataPoints, label = "Line 1")
         ),
@@ -45,10 +50,17 @@ fun SimpleLineChart() {
                 Text(text = "${markerData.point.x}, ${markerData.point.y}")
             }
         ),
-        isInteractable = true
+        isSelectionEnabled = true
     )
 }
 ```
+
+### Data and axis requirements
+
+- Chart coordinates must be finite (`NaN` and infinite values are rejected).
+- When stacking series, every series must contain the same number of points and matching X coordinates.
+- Fixed axis minimums must be less than the corresponding maximums.
+- Give `LineChart` bounded width and height constraints so it can calculate its drawing viewport.
 
 ### Advanced
 Try out the sample app.

@@ -54,6 +54,10 @@ fun LineChart(
     chartPadding: Dp = 16.dp,
     onSelectionChange: (SelectionInfo) -> Unit = {}
 ) {
+    require(chartPadding.value.isFinite() && chartPadding.value >= 0f) {
+        "chartPadding must be a finite, non-negative value"
+    }
+
     if (data.isEmpty() || data.all { it.points.isEmpty() }) {
         Box(modifier)
         return
@@ -68,6 +72,11 @@ fun LineChart(
     val markerSizes = remember { mutableStateMapOf<Int, IntSize>() }
 
     BoxWithConstraints(modifier) {
+        if (!constraints.hasBoundedWidth || !constraints.hasBoundedHeight) {
+            Box(Modifier.fillMaxSize())
+            return@BoxWithConstraints
+        }
+
         val paddingPx = with(density) { chartPadding.toPx() }
         val leftPadding = if (yAxis != null && yAxis.labelPosition == YAxisPosition.Left) paddingPx * 2 else paddingPx
         val rightPadding = if (yAxis != null && yAxis.labelPosition == YAxisPosition.Right) paddingPx * 2 else paddingPx
@@ -80,6 +89,11 @@ fun LineChart(
             right = constraints.maxWidth.toFloat() - rightPadding,
             bottom = constraints.maxHeight.toFloat() - bottomPadding
         )
+
+        if (viewport.width <= 0f || viewport.height <= 0f) {
+            Box(Modifier.fillMaxSize())
+            return@BoxWithConstraints
+        }
 
         val transformer = remember(bounds, viewport) {
             DataTransformer(bounds, viewport)

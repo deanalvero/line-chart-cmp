@@ -7,73 +7,119 @@ import androidx.compose.ui.unit.IntSize
 import io.github.deanalvero.chart.line.axis.AxisValue
 import io.github.deanalvero.chart.line.axis.XAxis
 import io.github.deanalvero.chart.line.axis.YAxis
-import io.github.deanalvero.chart.line.marker.MarkerData
 import io.github.deanalvero.chart.line.data.LineData
+import io.github.deanalvero.chart.line.marker.MarkerData
 import io.github.deanalvero.chart.line.point.Point
 import io.github.deanalvero.chart.line.transformer.DataTransformer
 import kotlin.math.abs
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 
-fun calculateBounds(data: List<LineData>, xAxis: XAxis?, yAxis: YAxis?, isStacked: Boolean): Rect {
-    if (data.isEmpty() || data.all { it.points.isEmpty() }) {
-        return Rect(0f, 0f, 1f, 1f)
+fun calculateBounds(
+    data: List<LineData>,
+    xAxis: XAxis?,
+    yAxis: YAxis?,
+    isStacked: Boolean
+): Rect {
+    val points = data.flatMap { it.points }
+    if (points.isEmpty()) return Rect(0f, 0f, 1f, 1f)
+
+    require(points.all { it.x.isFinite() && it.y.isFinite() }) {
+        "Chart coordinates must be finite. Check LineData points for NaN or infinity."
     }
 
-    if (isStacked) {
+    val dataBounds = if (isStacked) {
         val (stackedTop, _) = computeStackedSeries(data.map { it.points })
-        val topSeries = stackedTop.last()
-
-        val xs = topSeries.map { it.x }
-        val ys = topSeries.map { it.y }
-
-        var minX = xs.min()
-        var maxX = xs.max()
-
-        val minY = 0f
-        var maxY = ys.max()
-
-        if (minX == maxX) { minX -= 1f; maxX += 1f }
-        if (maxY == minY) { maxY += 1f }
-
-        val finalMinX = (xAxis?.min as? AxisValue.Fixed)?.value ?: minX
-        val finalMaxX = (xAxis?.max as? AxisValue.Fixed)?.value ?: maxX
-        val finalMinY = (yAxis?.min as? AxisValue.Fixed)?.value ?: minY
-        val finalMaxY = (yAxis?.max as? AxisValue.Fixed)?.value ?: maxY
-        return Rect(finalMinX, finalMinY, finalMaxX, finalMaxY)
+        val stackedPoints = stackedTop.flatten()
+        DataBounds(
+            minX = stackedPoints.minOf { it.x },
+            maxX = stackedPoints.maxOf { it.x },
+            minY = minOf(0f, stackedPoints.minOf { it.y }),
+            maxY = maxOf(0f, stackedPoints.maxOf { it.y })
+        )
+    } else {
+        DataBounds(
+            minX = points.minOf { it.x },
+            maxX = points.maxOf { it.x },
+            minY = points.minOf { it.y },
+            maxY = points.maxOf { it.y }
+        )
     }
 
+    val (minX, maxX) = resolveAxisRange(
+        dataMin = dataBounds.minX,
+        dataMax = dataBounds.maxX,
+        axisMin = xAxis?.min,
+        axisMax = xAxis?.max,
+        axisName = "X"
+    )
+    val (minY, maxY) = resolveAxisRange(
+        dataMin = dataBounds.minY,
+        dataMax = dataBounds.maxY,
+        axisMin = yAxis?.min,
+        axisMax = yAxis?.max,
+        axisName = "Y"
+    )
 
-    var minX = Float.MAX_VALUE
-    var maxX = Float.MIN_VALUE
-    var minY = Float.MAX_VALUE
-    var maxY = Float.MIN_VALUE
+    return Rect(left = minX, top = minY, right = maxX, bottom = maxY)
+}
 
-    data.forEach { line ->
-        line.points.forEach {
-            minX = min(minX, it.x)
-            maxX = max(maxX, it.x)
-            minY = min(minY, it.y)
-            maxY = max(maxY, it.y)
+private data class DataBounds(
+    val minX: Float,
+    val maxX: Float,
+    val minY: Float,
+    val maxY: Float
+)
+
+private fun resolveAxisRange(
+    dataMin: Float,
+    dataMax: Float,
+    axisMin: AxisValue?,
+    axisMax: AxisValue?,
+    axisName: String
+): Pair<Float, Float> {
+    val (expandedDataMin, expandedDataMax) =
+        if (dataMin == dataMax) expandDegenerateRange(dataMin) else dataMin to dataMax
+
+    val fixedMin = (axisMin as? AxisValue.Fixed)?.value
+    val fixedMax = (axisMax as? AxisValue.Fixed)?.value
+
+    require(fixedMin == null || fixedMin.isFinite()) {
+        "$axisName-axis minimum must be finite"
+    }
+    require(fixedMax == null || fixedMax.isFinite()) {
+        "$axisName-axis maximum must be finite"
+    }
+
+    val min = fixedMin ?: expandedDataMin
+    val max = fixedMax ?: expandedDataMax
+
+    require(min < max) {
+        "$axisName-axis minimum ($min) must be less than maximum ($max)"
+    }
+    require((max.toDouble() - min.toDouble()) <= Float.MAX_VALUE.toDouble()) {
+        "$axisName-axis range is too large for Float coordinates"
+    }
+
+    return min to max
+}
+
+private fun expandDegenerateRange(value: Float): Pair<Float, Float> {
+    val center = value.toDouble()
+    val delta = maxOf(1.0, abs(center) * 0.05)
+    val floatLimit = Float.MAX_VALUE.toDouble()
+
+    var min = (center - delta).coerceAtLeast(-floatLimit).toFloat()
+    var max = (center + delta).coerceAtMost(floatLimit).toFloat()
+
+    if (min == max) {
+        if (value >= 0f) {
+            min = value * 0.95f
+        } else {
+            max = value * 0.95f
         }
     }
 
-    if (minX == maxX) {
-        minX -= 1f
-        maxX += 1f
-    }
-    if (minY == maxY) {
-        minY -= 1f
-        maxY += 1f
-    }
-
-    val finalMinX = (xAxis?.min as? AxisValue.Fixed)?.value ?: minX
-    val finalMaxX = (xAxis?.max as? AxisValue.Fixed)?.value ?: maxX
-    val finalMinY = (yAxis?.min as? AxisValue.Fixed)?.value ?: minY
-    val finalMaxY = (yAxis?.max as? AxisValue.Fixed)?.value ?: maxY
-
-    return Rect(finalMinX, finalMinY, finalMaxX, finalMaxY)
+    return min to max
 }
 
 fun findClosest(
@@ -130,41 +176,48 @@ fun calculateMarkerOffset(
 fun computeStackedSeries(series: List<List<Point>>): Pair<List<List<Point>>, List<List<Point>>> {
     if (series.isEmpty()) return Pair(emptyList(), emptyList())
 
-    val nSeries = series.size
-    val nX = series[0].size
+    require(series.all { it.isNotEmpty() }) {
+        "Stacked series cannot be empty"
+    }
 
-    val xs = series[0].map { it.x }
+    val firstSeries = series.first()
+    val pointCount = firstSeries.size
+    val xValues = firstSeries.map { it.x }
 
-    series.forEachIndexed { si, pts ->
-        require(pts.size == nX) { "All series must have same x size" }
-        for (i in 0 until nX) {
-            require(pts[i].x == xs[i]) { "All series must have same x positions" }
+    require(series.all { points -> points.size == pointCount }) {
+        "All stacked series must have the same number of points"
+    }
+
+    series.forEach { points ->
+        require(points.all { it.x.isFinite() && it.y.isFinite() }) {
+            "Stacked chart coordinates must be finite"
+        }
+        require(points.map { it.x } == xValues) {
+            "All stacked series must have matching X positions"
         }
     }
 
-    val values = Array(nSeries) { FloatArray(nX) }
-    for (s in 0 until nSeries)
-        for (i in 0 until nX)
-            values[s][i] = series[s][i].y
+    val stacked = Array(series.size) { FloatArray(pointCount) }
 
-    val stacked = Array(nSeries) { FloatArray(nX) }
-
-    for (i in 0 until nX) {
-        var acc = 0f
-        for (s in 0 until nSeries) {
-            acc += values[s][i]
-            stacked[s][i] = acc
+    for (pointIndex in 0 until pointCount) {
+        var cumulativeValue = 0f
+        for (seriesIndex in series.indices) {
+            cumulativeValue += series[seriesIndex][pointIndex].y
+            require(cumulativeValue.isFinite()) {
+                "Stacked values overflow the supported Float range"
+            }
+            stacked[seriesIndex][pointIndex] = cumulativeValue
         }
     }
 
-    val topPoints = (0 until nSeries).map { s ->
-        (0 until nX).map { i -> Point(xs[i], stacked[s][i]) }
+    val topPoints = series.indices.map { s ->
+        (0 until pointCount).map { i -> Point(xValues[i], stacked[s][i]) }
     }
 
-    val basePoints = (0 until nSeries).map { s ->
-        (0 until nX).map { i ->
+    val basePoints = series.indices.map { s ->
+        (0 until pointCount).map { i ->
             val baseY = if (s == 0) 0f else stacked[s - 1][i]
-            Point(xs[i], baseY)
+            Point(xValues[i], baseY)
         }
     }
 

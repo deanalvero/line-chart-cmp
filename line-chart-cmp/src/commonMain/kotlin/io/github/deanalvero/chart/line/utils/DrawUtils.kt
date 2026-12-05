@@ -30,10 +30,10 @@ fun DrawScope.drawGridLines(
     yAxis: YAxis?,
     transformer: DataTransformer
 ) {
-    val xCount = max(0, xAxis?.labelCount ?: 0)
-    val yCount = max(0, yAxis?.labelCount ?: 0)
+    val xCount = xAxis?.labelCount?.coerceAtLeast(2) ?: 0
+    val yCount = yAxis?.labelCount?.coerceAtLeast(2) ?: 0
 
-    if (gridLines.showVertical) {
+    if (gridLines.showVertical && xCount >= 2) {
         val step = bounds.width / (xCount - 1)
         for (i in 0 until xCount) {
             val x = transformer.dataToOffset(Point(bounds.left + step * i, bounds.top)).x
@@ -46,7 +46,7 @@ fun DrawScope.drawGridLines(
             )
         }
     }
-    if (gridLines.showHorizontal) {
+    if (gridLines.showHorizontal && yCount >= 2) {
         val step = bounds.height / (yCount - 1)
         for (i in 0 until yCount) {
             val y = transformer.dataToOffset(Point(bounds.left, bounds.top + step * i)).y
@@ -314,64 +314,7 @@ private fun buildLinePath(points: List<Offset>, interpolation: LineInterpolation
     if (points.isEmpty()) return path
 
     path.moveTo(points.first().x, points.first().y)
-
-    when (interpolation) {
-
-        LineInterpolation.Linear -> {
-            for (i in 1 until points.size) {
-                path.lineTo(points[i].x, points[i].y)
-            }
-        }
-
-        LineInterpolation.Step -> {
-            for (i in 1 until points.size) {
-                val prev = points[i - 1]
-                val cur = points[i]
-                path.lineTo(cur.x, prev.y)
-                path.lineTo(cur.x, cur.y)
-            }
-        }
-
-        LineInterpolation.Quadratic -> {
-            for (i in 1 until points.size) {
-                val p0 = points[i - 1]
-                val p1 = points[i]
-                val mid = Offset((p0.x + p1.x) / 2f, (p0.y + p1.y) / 2f)
-                path.quadraticBezierTo(p0.x, p0.y, mid.x, mid.y)
-                path.quadraticBezierTo(p1.x, p1.y, p1.x, p1.y)
-            }
-        }
-
-        LineInterpolation.Cubic -> {
-            if (points.size < 3) {
-                for (i in 1 until points.size) path.lineTo(points[i].x, points[i].y)
-                return path
-            }
-
-            val ext = listOf(points.first()) + points + listOf(points.last())
-
-            for (i in 1 until ext.size - 2) {
-                val p0 = ext[i - 1]
-                val p1 = ext[i]
-                val p2 = ext[i + 1]
-                val p3 = ext[i + 2]
-
-                val cp1 = Offset(
-                    p1.x + (p2.x - p0.x) / 6f,
-                    p1.y + (p2.y - p0.y) / 6f,
-                )
-                val cp2 = Offset(
-                    p2.x - (p3.x - p1.x) / 6f,
-                    p2.y - (p3.y - p1.y) / 6f,
-                )
-                path.cubicTo(
-                    cp1.x, cp1.y,
-                    cp2.x, cp2.y,
-                    p2.x, p2.y
-                )
-            }
-        }
-    }
+    appendInterpolatedPath(path, points, interpolation)
     return path
 }
 
@@ -403,7 +346,9 @@ private fun appendInterpolatedPath(
         }
         LineInterpolation.Cubic -> {
             if (points.size < 3) {
-                for (i in 1 until points.size) path.lineTo(points[i].x, points[i].y)
+                for (i in 1 until points.size) {
+                    path.lineTo(points[i].x, points[i].y)
+                }
                 return
             }
             val ext = listOf(points.first()) + points + listOf(points.last())

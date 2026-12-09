@@ -1,7 +1,7 @@
-# Line Chart Compose Multiplatform
+# Line Chart: Kotlin Multiplatform (KMP) + Compose Multiplatform (CMP)
 
 ## Overview
-A Compose Multiplatform library for rendering a customizable line chart. With this library, line charts from across iOS, Android, Desktop, and Web builds of your app will be the same.
+A Kotlin Multiplatform + Compose Multiplatform library for rendering a customizable line chart. With this library, line charts from across iOS, Android, Desktop, and Web builds of your app will be the same.
 
 Try out the WASM build of the sample app at https://deanalvero.github.io/line-chart-cmp/.
 
